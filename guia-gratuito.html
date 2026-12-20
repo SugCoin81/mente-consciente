@@ -160,11 +160,14 @@ input[type=email]:focus{outline:2px solid var(--ouro);outline-offset:2px;}
     if (!window.fetch) return; // sem JS moderno: envia normalmente para o endpoint do action
     ev.preventDefault();
     btn.disabled = true; btn.textContent = 'Enviando...';
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, 12000);
     fetch('https://formsubmit.co/ajax/wagner.sugiyama@outlook.com', {
       method: 'POST',
+      signal: ctrl.signal,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({ email: email.value, _subject: 'Novo assinante do guia gratuito — Mente Consciente', _template: 'table', _captcha: 'false' })
-    }).then(function(r){ return r.json(); }).then(function(d){
+    }).then(function(r){ clearTimeout(timer); return r.json(); }).then(function(d){
       if (d && (d.success === 'true' || d.success === true)) {
         window.location.href = 'obrigado.html';
       } else {

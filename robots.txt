@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /obrigado.html
+Disallow: /pacote-espelho-simbolo-8f3a1c9d.zip
+
+Sitemap: https://menteconsciente.com.br/sitemap.xml

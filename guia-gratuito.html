@@ -94,7 +94,7 @@ input[type=email]:focus{outline:2px solid var(--ouro);outline-offset:2px;}
         </form>
         <p class="privacy">Sem spam. Usamos seu e-mail apenas para comunicações ocasionais da Mente Consciente. Você pode pedir para sair quando quiser.</p>
         <p class="privacy" id="msg-guia" role="status" aria-live="polite" style="display:none;color:#E8B4A0;"></p>
-        <p class="privacy" id="fallback-guia" style="display:none">Se o envio não funcionar, <a href="Guia-7-Dias-de-Leitura-Consciente_A4.pdf" target="_blank" rel="noopener" style="color:#C9CEDA;text-decoration:underline;">baixe o guia em PDF aqui</a>.</p>
+        <p class="privacy">Prefere baixar sem informar o e-mail? <a href="Guia-7-Dias-de-Leitura-Consciente_A4.pdf" target="_blank" rel="noopener" style="color:#C9CEDA;text-decoration:underline;">Baixe o guia em PDF aqui</a>.</p>
       </div>
       <div class="card">
         <h3>O que tem dentro</h3>
@@ -148,35 +148,16 @@ input[type=email]:focus{outline:2px solid var(--ouro);outline-offset:2px;}
   var email = document.getElementById('email');
   var btn = document.getElementById('btn-guia');
   var msg = document.getElementById('msg-guia');
-  var fallback = document.getElementById('fallback-guia');
-  function show(t){ msg.textContent = t; msg.style.display = 'block'; if (fallback) fallback.style.display = 'block'; }
   f.addEventListener('submit', function(ev){
     if (!email.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
       ev.preventDefault();
-      show('Digite um e-mail válido para receber o guia.');
+      msg.textContent = 'Digite um e-mail válido para receber o guia.';
+      msg.style.display = 'block';
       email.focus();
       return;
     }
-    if (!window.fetch) return; // sem JS moderno: envia normalmente para o endpoint do action
-    ev.preventDefault();
-    btn.disabled = true; btn.textContent = 'Enviando...';
-    var ctrl = new AbortController();
-    var timer = setTimeout(function(){ ctrl.abort(); }, 12000);
-    fetch('https://formsubmit.co/ajax/wagner.sugiyama@outlook.com', {
-      method: 'POST',
-      signal: ctrl.signal,
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ email: email.value, _subject: 'Novo assinante do guia gratuito — Mente Consciente', _template: 'table', _captcha: 'false' })
-    }).then(function(r){ clearTimeout(timer); return r.json(); }).then(function(d){
-      if (d && (d.success === 'true' || d.success === true)) {
-        window.location.href = 'obrigado.html';
-      } else {
-        throw new Error((d && d.message) || 'Falha no envio');
-      }
-    }).catch(function(){
-      btn.disabled = false; btn.textContent = 'Quero receber o guia gratuito';
-      show('Não conseguimos registrar seu e-mail agora. Tente novamente em alguns instantes.');
-    });
+    // Envio normal do formulário (POST) — o FormSubmit processa e redireciona para obrigado.html.
+    btn.textContent = 'Enviando...';
   });
 })();
 </script>

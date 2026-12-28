@@ -178,5 +178,27 @@ input[type=email]:focus{outline:2px solid var(--ouro);outline-offset:2px;}
   });
 })();
 </script>
+
+<script>
+(function(){
+  var KEYS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  try{
+    var params=new URLSearchParams(window.location.search);
+    var stored={};
+    try{stored=JSON.parse(sessionStorage.getItem('mc_utm')||'{}');}catch(e){}
+    KEYS.forEach(function(k){var v=params.get(k); if(v){stored[k]=v;}});
+    if(Object.keys(stored).length){try{sessionStorage.setItem('mc_utm',JSON.stringify(stored));}catch(e){}}
+    var qs=new URLSearchParams(stored).toString();
+    if(!qs){return;}
+    document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(function(a){
+      try{
+        var url=new URL(a.href, window.location.href);
+        KEYS.forEach(function(k){if(stored[k] && !url.searchParams.get(k)){url.searchParams.set(k, stored[k]);}});
+        a.href=url.toString();
+      }catch(e){}
+    });
+  }catch(e){}
+})();
+</script>
 </body>
 </html>

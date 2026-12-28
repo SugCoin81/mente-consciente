@@ -227,5 +227,27 @@ footer{border-top:1px solid rgba(239,231,214,.08);padding:30px 0 44px;font-size:
 <footer>
   <div class="wrap">O Espelho e o Símbolo é um conteúdo simbólico e filosófico, de caráter educacional e reflexivo. Não constitui terapia, diagnóstico, orientação médica, psicológica, jurídica ou financeira, e não há garantia de resultados. Em caso de sofrimento intenso, procure acompanhamento profissional. No Brasil, o CVV atende gratuitamente pelo telefone 188. Mente Consciente · <a href="index.html" style="color:#C9CEDA;">Página inicial</a> · <a href="termos.html" style="color:#C9CEDA;">Termos</a> · <a href="privacidade.html" style="color:#C9CEDA;">Privacidade</a> · <a href="reembolso.html" style="color:#C9CEDA;">Reembolso</a> · <a href="aviso-legal.html" style="color:#C9CEDA;">Aviso legal</a></div>
 </footer>
+
+<script>
+(function(){
+  var KEYS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  try{
+    var params=new URLSearchParams(window.location.search);
+    var stored={};
+    try{stored=JSON.parse(sessionStorage.getItem('mc_utm')||'{}');}catch(e){}
+    KEYS.forEach(function(k){var v=params.get(k); if(v){stored[k]=v;}});
+    if(Object.keys(stored).length){try{sessionStorage.setItem('mc_utm',JSON.stringify(stored));}catch(e){}}
+    var qs=new URLSearchParams(stored).toString();
+    if(!qs){return;}
+    document.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach(function(a){
+      try{
+        var url=new URL(a.href, window.location.href);
+        KEYS.forEach(function(k){if(stored[k] && !url.searchParams.get(k)){url.searchParams.set(k, stored[k]);}});
+        a.href=url.toString();
+      }catch(e){}
+    });
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
